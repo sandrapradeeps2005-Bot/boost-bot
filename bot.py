@@ -1,5 +1,6 @@
 import discord
 from discord.ext import commands
+import os
 
 intents = discord.Intents.default()
 intents.members = True
@@ -11,12 +12,10 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 async def on_ready():
     print(f"Logged in as {bot.user}")
 
-# Paste command HERE
 @bot.command()
 async def boosts(ctx):
     await ctx.send(
         f"Server Boosts: {ctx.guild.premium_subscription_count}"
     )
 
-# Keep this at bottom
-bot.run("DISCORD_TOKEN")
+bot.run(os.getenv("DISCORD_TOKEN"))
